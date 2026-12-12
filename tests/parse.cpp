@@ -46,6 +46,13 @@ static_assert(ctjs::is_valid<"let o = { async *m() { yield 1; } };">);
 static_assert(ctjs::is_valid<"let o = { *[k]() { yield 1; } };">);
 // `yield*` is delegation, not a yield of the operand: the node says so.
 static_assert(ctjs::is_valid<"function* g() { yield* other(); const r = yield* h; }">);
+// `yield` is a YieldExpression inside a generator's parameters or body ONLY;
+// anywhere else it is an ordinary name, so `yield 1` there is two operands in
+// a row - a syntax error, not a silent no-op. The star is the whole difference
+// between the first two; a function nested in a generator is not one itself.
+static_assert(ctjs::is_valid<"function* plain() { yield 1; }">);
+static_assert(!ctjs::is_valid<"function plain() { yield 1; }">);
+static_assert(!ctjs::is_valid<"function* g() { function inner() { yield 1; } }">);
 // `async` is still a usable property name, which is what the lookahead in the
 // object-literal path is for - `{ async: 1 }` must not read as an async method.
 static_assert(ctjs::is_valid<"let o = { async: 1 };">);

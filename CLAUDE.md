@@ -64,8 +64,9 @@ warning-clean. Raised budget: `-fconstexpr-steps=500000000`.
   `"let o = { a: };"`) are not. A failed runtime parse still runs its
   parsed prefix; the NTTP form static_asserts validity inside run().
 - Generators are EAGER: body runs at call, yields buffer via
-  cx.gen_sink, `{next()}` object drains; yield outside a generator =
-  SyntaxError at CALL time (sink blinded in non-generator frames).
+  cx.gen_sink, `{next()}` object drains. `yield` outside a generator is
+  a NAME (vparse's `in_generator`), so `yield 1` there is a PARSE error,
+  as in node; vinterp's runtime SyntaxError is only a backstop.
 - Object/class literal keys: `"quoted"` and numeric keys ride the
   computed-key path (evaluating the literal cooks quotes/escapes).
 - Strings are bytes; Math.random seeded; Date UTC-only; promises

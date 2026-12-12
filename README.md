@@ -146,7 +146,7 @@ and rerun the tests.
 - strings are bytes (UTF-8 passes through, `.length` counts bytes)
 - `Math.random` is seeded deterministically
 - **promises are the SETTLED subset** — the engine is synchronous, so `async function` / `await` / then/catch/finally / `Promise.resolve|reject|all` all exist, but a promise is fulfilled or rejected the moment it is created and handlers run immediately instead of on a microtask queue (`new Promise(executor)` is deliberately absent since an executor implies pending state)
-- **generators are EAGER** — the body runs to completion on the call, yields buffer up, and the returned iterator drains the buffer; infinite generators hang, `next(v)` cannot feed values back in, and `yield*` yields the operand value itself; `yield` outside a generator throws `SyntaxError` at call time
+- **generators are EAGER** — the body runs to completion on the call, yields buffer up, and the returned iterator drains the buffer; infinite generators hang, `next(v)` cannot feed values back in, and `yield*` yields the operand value itself
 - optional chaining short-circuits PER LINK — `a?.b.c` still throws when `a?.b` is undefined (write `a?.b?.c`)
 - the regex engine has no lookaround, backreferences or named groups; `exec` results carry no `.index`/`.input`; `replace` takes string templates (`$&`, `$1`…), not callbacks
 - **`Date` is UTC-only** — no setters, local-time getters alias UTC; `Date.now()` is the one impure global besides `console`, so hosts wanting determinism rebind it

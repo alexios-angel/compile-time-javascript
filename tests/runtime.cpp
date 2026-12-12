@@ -427,15 +427,6 @@ static void generators_instanceof_regex() {
 	CHECK(out["ic"].to<bool>());
 	CHECK(out["anch"].to<bool>());
 	CHECK(out["division_still_works"].to<double>() == 1.0);
-
-	// yield outside a generator is an error, not a silent no-op
-	auto bad = ctjs::run<R"(
-		function plain() { yield 1; }
-		let boom = "";
-		try { plain(); } catch (e) { boom = e.name; }
-	)">();
-	CHECK(bad.ok());
-	CHECK(bad["boom"].to<std::string>() == "SyntaxError");
 }
 
 static void labels_date_accessors_extends() {
